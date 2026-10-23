@@ -61,6 +61,20 @@
       "applications:FFPWA-01JWTNNGQ4ERPWHA1DGV96C6QY"
    ],
    "providers": {
+      "@thomaslombart/store.raycast.github": {
+         "preferences": {
+            "defaultSearchTerms": "author:@me",
+            "repositoryCloneProtocol": "https",
+            "isOpenInBrowser": false,
+            "includeTeamReviewRequests": true,
+            "repositoryFilterMode": "all"
+         },
+         "entrypoints": {
+            "my-projects": {
+               "enabled": false
+            }
+         }
+      },
       "applications": {
          "preferences": {
             "defaultAction": "launch",
@@ -71,6 +85,9 @@
             ]
          },
          "entrypoints": {
+            "FFPWA-01JWTSHYDD2CHZ3SNG6BQAR672": {
+               "enabled": true
+            },
             "avahi-discover": {
                "enabled": false
             },
