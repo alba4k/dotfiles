@@ -1,5 +1,16 @@
-#!/bin/bash
+#!/bin/sh
 
+# Dell thermal profile
+if [ -w /sys/firmware/acpi/platform_profile ]; then
+    echo "performance" > /sys/firmware/acpi/platform_profile
+fi
+
+# Maximum CPU responsiveness
 x86_energy_perf_policy performance
 x86_energy_perf_policy --turbo-enable 1
-cpupower frequency-set -g performance -d 400MHz -u 4.7GHz
+cpupower frequency-set -g performance >/dev/null 2>&1
+aaa
+# Reset Intel Iris Xe to max
+if [ -w /sys/class/drm/card1/gt_max_freq_mhz ] && [ -r /sys/class/drm/card1/gt_RP0_freq_mhz ]; then
+    cat /sys/class/drm/card1/gt_RP0_freq_mhz > /sys/class/drm/card1/gt_max_freq_mhz
+fi

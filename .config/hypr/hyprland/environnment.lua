@@ -36,6 +36,7 @@ hl.env("HYPRCURSOR_THEME", "BreezeX-Dark-hyprcursor")
 hl.env("HYPRCURSOR_SIZE", "32")
 
 -- Random stuff
+hl.env("PATH", "/home/alba4k/.local/bin:/usr/lib/ccache/bin:/home/alba4k/.cargo/bin:" .. os.getenv("PATH"))
 hl.env("MAKEFLAGS", "-j14")
 hl.env("MANPAGER", "sh -c 'sed -u -e \"s/\\x1B\\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'")
 --hl.env("SSH_AUTH_SOCK", "/run/user/1000/ssh-agent.socket")
@@ -43,4 +44,4 @@ hl.env("SSH_AUTH_SOCK", "/home/alba4k/.bitwarden-ssh-agent.sock")
 hl.env("EDITOR", "/bin/nvim")
 hl.env("AQ_DRM_DEVICES", "/dev/dri/card0:/dev/dri/card1") -- Run on iGPU
 hl.env("SECURE_KEY_CONTAINER_BACKEND", "mlock") -- https://github.com/bitwarden/clients/issues/21661
-hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1") -- https://github.com/hyprwm/Hyprland/discussions/16507
+

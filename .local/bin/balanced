@@ -1,6 +1,16 @@
 #!/bin/sh
 
-x86_energy_perf_policy balance-performance
-x86_energy_perf_policy --turbo-enable 1
-cpupower frequency-set -g powersave -d 400MHz -u 3.4GHz
+# Dell thermal profile
+if [ -w /sys/firmware/acpi/platform_profile ]; then
+    echo "balanced" > /sys/firmware/acpi/platform_profile
+fi
 
+# Intel HWP policy & enable turbo
+x86_energy_perf_policy balance-power
+x86_energy_perf_policy --turbo-enable 1
+cpupower frequency-set -g powersave >/dev/null 2>&1
+
+# Reset Intel Iris Xe max clock
+if [ -w /sys/class/drm/card1/gt_max_freq_mhz ] && [ -r /sys/class/drm/card1/gt_RP0_freq_mhz ]; then
+    cat /sys/class/drm/card1/gt_RP0_freq_mhz > /sys/class/drm/card1/gt_max_freq_mhz
+fi

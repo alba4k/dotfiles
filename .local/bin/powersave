@@ -1,6 +1,16 @@
 #!/bin/sh
 
+# Set Dell thermal profile to quiet/battery saver
+if [ -w /sys/firmware/acpi/platform_profile ]; then
+    echo "quiet" > /sys/firmware/acpi/platform_profile
+fi
+
+# Intel HWP / EPP policy & disable turbo
 x86_energy_perf_policy power
 x86_energy_perf_policy --turbo-enable 0
-cpupower frequency-set -g powersave -d 400MHz -u 1.2GHz
+cpupower frequency-set -g powersave >/dev/null 2>&1
 
+# Cap Intel Iris Xe max frequency to base/efficient range (e.g., 800-900 MHz instead of 1400 MHz)
+if [ -w /sys/class/drm/card1/gt_max_freq_mhz ]; then
+    echo 800 > /sys/class/drm/card1/gt_max_freq_mhz
+fi

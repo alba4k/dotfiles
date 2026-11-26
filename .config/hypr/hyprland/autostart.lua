@@ -14,7 +14,7 @@ hl.on("hyprland.start", function ()
         "hypr-network-manager --daemon",
         "hyprctl devices | grep -q logitech && solaar -w hide -b solaar",
         "hypridle --quiet",
-        "hyprlock --immediate-render --no-fade-in -q || hyprctl dispatch exit", -- Login Manager
+        --"hyprlock --immediate-render --no-fade-in -q || hyprctl dispatch exit", -- Login Manager
         "hyprpaper",
         "hyprsunset",
         "kdeconnect-indicator",
