@@ -44,7 +44,7 @@ local allow_keyboard = {
     "buds4-pro.*",
     "s23-di-aaron.*",
     "tab-s10\\+-di-aaron.*",
-    "ue-boom-2-di-aaron.*",
+    "ue-boom-2-.*",
     -- Virtual
     "hl-virtual-keyboard-hypr-kdeconnect-portal",
     "solaar-keyboard-?[0-9]*",
