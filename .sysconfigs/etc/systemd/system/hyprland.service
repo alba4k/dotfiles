@@ -1,0 +1,54 @@
+# /etc/systemd/system/hyprland.service
+# https://gist.github.com/Dregu/a16f4ae82cc13c424a381ba3911732be
+# This service will make hyprlock your login screen basically. Requires Hyprland 0.56.
+# It's for a single user machine that needs password protection with eyecandy and unified login and lock screen.
+# This way of launching directly to hyprlock is probably secure enough against your friends, but not your enemies.
+# Don't use this if you don't understand it or don't know how to undo it if it breaks.
+# This is just an example, replace the relevant bits with your own info.
+# You also have to actually install and configure hyprlock to use hyprlock.
+# Probably test hyprlock and the --locked-cmd before outright nuking getty?
+# If you have a display manager you should obviously disable that too.
+
+# These commands will disable the terminal login to tty1 and replace it with this automatic hyprland session.
+# This could make it very hard to login to your system if something goes wrong, you have been warned (twice now).
+# Other ttys should remain usable though.
+
+# sudo systemctl daemon-reload
+# sudo systemctl disable getty@tty1.service
+# sudo systemctl enable hyprland.service
+# reboot # or just stop/start the services in tty2, I don't care
+
+[Unit]
+Description=Hyprland autostart to hyprlock
+After=systemd-user-sessions.service plymouth-quit-wait.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=alba4k
+Group=alba4k
+WorkingDirectory=/home/alba4k
+PAMName=login
+Environment=XDG_SESSION_CLASS=user
+Environment=XDG_SEAT=seat0
+Environment=XDG_VTNR=1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty1
+UtmpIdentifier=tty1
+UtmpMode=user
+Restart=always
+RestartSec=1s
+StartLimitIntervalSec=10s
+StartLimitBurst=5
+ExecStart=/usr/bin/setpriv --ambient-caps -all --inh-caps -all /usr/bin/Hyprland --locked-cmd hyprlock
+
+[Install]
+WantedBy=graphical.target
+
+# But what about just running hyprlock in hyprland.start?
+# - There's a significant delay before hyprlock starts to mess with your keybinds
+# But what about just running the --locked-cmd in .bashrc after autologin
+# - It can be easily interrupted by hitting Ctrl+C
