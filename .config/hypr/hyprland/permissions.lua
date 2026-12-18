@@ -45,6 +45,7 @@ local allow_keyboard = {
     "hl-virtual-keyboard-hypr-kdeconnect-portal",
     "solaar-keyboard-?[0-9]*",
     "hl-virtual-keyboard-vicinae-server",
+    "vicinae-snippet-virtual-keyboard",
     "wl_keyboard",
     -- Other
     "8bitdo-8bitdo-ultimate-2-wireless-controller-for-pc-keyboard"
