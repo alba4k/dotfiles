@@ -28,30 +28,6 @@ for _, app in ipairs({"hollow_knight.x86_64", "hexceed", "steam_app_[0-9]*", "Mi
     hl.window_rule({match = {class = app}, tile = true, immediate = true, workspace = 6, fullscreen = true})
 end
 
--- Flameshot
-hl.window_rule({
-    match = {
-        class = "flameshot",
-        title = "flameshot"
-    },
-
-    border_size = 0,
-    float = true,
-    fullscreen_state = "2 0",
-    max_size = "3840 1440",
-    min_size = "3840 1440",
-    move = "0 0",
-    pin = true,
-    rounding = 0,
-    size = "3840 1440",
-    stay_focused = true,
-    suppress_event = "fullscreen"
-})
-hl.window_rule({match = {class = "flameshot", title = "Upload image"}, float = true})
-hl.window_rule({match = {class = "flameshot", title = "Configuration"}, float = true})
-hl.window_rule({match = {class = "flameshot", title = "Capture Launcher"}, float = true})
-hl.window_rule({match = {class = "flameshot", title = "Save screenshot"}, float = true})
-
 -- KDE Connect
 hl.window_rule({
     match = {
@@ -129,7 +105,8 @@ hl.window_rule({match = {class = "jetbrains-idea-ce", title = "^win(.*)"}, no_in
 
 for _, app in ipairs({
     "rofi", "logout_dialog", "(waybar)|(laptop)|(ultrawide)|(regular)",
-    "swaync.*", "selection", "hypr-network-manager", "vicinae"
+    "swaync.*", "selection", "hypr-network-manager", "vicinae-zone"
 }) do
     hl.layer_rule({match = {namespace = app}, blur = true, ignore_alpha = 0.2, blur_popups = true})
 end
+

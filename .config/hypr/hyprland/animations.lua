@@ -19,11 +19,13 @@ hl.curve("linear", {type = "bezier", points = {{0, 0}, {0, 0}}})
 hl.curve("rubber", { type = "spring", mass = 1, stiffness = 300, dampening = 20})
 hl.animation({leaf = "borderangle", enabled = true, speed = 100, bezier = "linear"})
 
+
 -- Other animations
 hl.animation({leaf = "windows", enabled = true, speed = 3, bezier = "default"})
 hl.animation({leaf = "workspaces", enabled = true, speed = 5, bezier = "default"})
 --hl.animation({leaf = "windows", enabled = true, speed = 1, spring = "rubber"})
 --hl.animation({leaf = "workspaces", enabled = true, speed = 5, spring = "rubber"})
+--hl.animation({ leaf = "fadeLockscreen", enabled = true, speed = 0.05, bezier = "default" })
 
 -- Windowrules
 hl.window_rule({match = {class = "lxpolkit"}, animation = "slide top"})
@@ -31,7 +33,7 @@ hl.window_rule({match = {class = "flameshot", title = "flameshot"}, animation = 
 
 -- Layerrules
 hl.layer_rule({match = {namespace = "rofi"}, animation = "popin"})
-hl.layer_rule({match = {namespace = "vicinae"}, animation = "popin"})
+hl.layer_rule({match = {namespace = "vicinae-zone"}, animation = "popin"})
 hl.layer_rule({match = {namespace = "waybar"}, animation = "slide top"})
 hl.layer_rule({match = {namespace = "logout_dialog"}, animation = "slide top"})
 hl.layer_rule({match = {namespace = "hyprpicker"}, no_anim = true})

@@ -21,7 +21,7 @@
       "enabled": false
    },
    "font": {
-      "rendering": "qt",
+      "rendering": "native",
       "normal": {
          "family": "Noto Sans",
          "size": 14
@@ -48,7 +48,8 @@
       },
       "compact_mode": {
          "enabled": true
-      }
+      },
+      "material": "blur"
    },
    "favorites": [
       "applications:firefox",

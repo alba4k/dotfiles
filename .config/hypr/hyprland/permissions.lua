@@ -8,22 +8,20 @@
 
 local allow_screencopy = {
     "/usr/bin/grim",
-    "/usr/lib/hyprland-preview-share-picker",
-    "/usr/local/bin/hyprland-share-picker",
-    "/usr/bin/hyprlock",
     "/usr/bin/hyprpicker",
+    "/usr/bin/hyprscreenshot",
     "/usr/lib/xdg-desktop-portal-hyprland",
     "/usr/bin/wf-recorder"
 }
 local allow_keyboard = {
     -- Laptop
+    "at-translated-set-2-keyboard",
     "dell-privacy-driver",
-    "power-button",
-    "intel-hid-events",
-    "video-bus",
     "dell-wmi-hotkeys",
     "intel-hid-5-button-array",
-    "at-translated-set-2-keyboard",
+    "intel-hid-events",
+    "power-button",
+    "video-bus",
     "dp-[0-9]+",
     -- Desktop
     "power-button-?[0-9]*",
@@ -37,10 +35,8 @@ local allow_keyboard = {
     "generic-usb-audio",
     "logitech-g502-hero-gaming-mouse-keyboard",
     "logitech-g413-carbon-mechanical-gaming-keyboard-?[0-9]*",
-    "dell-dell-professional-sound-bar-ae515",
-    "dell-dell-professional-sound-bar-ae515-consumer-control",
+    "dell-dell-professional-sound-bar-ae515(-consumer-control)?",
     -- Bluetooth
-    "galaxy-buds-pro.*",
     "buds4-pro.*",
     "s23-di-aaron.*",
     "tab-s10\\+-di-aaron.*",
@@ -48,7 +44,7 @@ local allow_keyboard = {
     -- Virtual
     "hl-virtual-keyboard-hypr-kdeconnect-portal",
     "solaar-keyboard-?[0-9]*",
-    "vicinae-snippet-virtual-keyboard",
+    "hl-virtual-keyboard-vicinae-server",
     "wl_keyboard",
     -- Other
     "8bitdo-8bitdo-ultimate-2-wireless-controller-for-pc-keyboard"

@@ -45,30 +45,24 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_SINK@
 hl.bind("XF86AudioMute", hl.dsp.exec_raw("wpctl set-mute @DEFAULT_SINK@ toggle & pw-play --volume 65536 /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga; ~/.config/hypr/scripts/notify.sh volume"), {locked = true, ignore_mods = true})
 hl.bind("XF86AudioMicMute", hl.dsp.exec_raw("wpctl set-mute @DEFAULT_SOURCE@ toggle"), {locked = true, ignore_mods = true})
 
--- Rofi
---hl.bind("SUPER + D", hl.dsp.exec_raw("rofi -show drun"))
---hl.bind("SUPER + SHIFT + D", hl.dsp.exec_raw("rofi -show run"))
---hl.bind("SUPER + C", hl.dsp.exec_raw("rofi -show calc"))
---hl.bind("SUPER + V", hl.dsp.exec_cmd("~/.config/rofi/clipboard.sh | rofi -dmenu -display-columns 2 -p ' Appunti' | cliphist decode | wl-copy && hyprctl dispatch 'hl.dsp.send_shortcut({mods = \"CTRL\", key = \"V\"})'"))
---hl.bind("SUPER + period", hl.dsp.exec_cmd("rofimoji | tr -d '\n' | wl-copy && hyprctl dispatch 'hl.dsp.send_shortcut({mods = \"CTRL\", key = \"V\"})'"))
+-- Vicinae
 hl.bind("SUPER + D", hl.dsp.exec_raw("vicinae toggle"))
 hl.bind("SUPER + SHIFT + D", hl.dsp.exec_raw("vicinae vicinae://launch/system/run"))
 hl.bind("SUPER + C", hl.dsp.exec_raw("vicinae toggle -q ="))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
 hl.bind("SUPER + period", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
 
--- Half grim half flameshot baucase flameshot sometimes breaks
+-- Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("pidof -q slurp || ~/.config/hypr/scripts/screenshot.sh"))
-hl.bind("SUPER + CTRL + S", hl.dsp.exec_cmd("flameshot gui 2>&1 | grep q aborted || hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"))
-hl.bind("Print", hl.dsp.exec_cmd("grimblast --cursor copy output && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"), {locked = true})
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grimblast --cursor copy screen && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"))
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("grimblast --cursor copy screen && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"))
-hl.bind("SUPER + Print", hl.dsp.exec_raw("flameshot launcher"))
+hl.bind("SUPER + CTRL + S", hl.dsp.exec_cmd("hyprscreenshot --ocr ita && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"))
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot -c --action copy --monitor $(hyprctl activeworkspace -j | jq -r '.monitor') && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"), {locked = true})
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprscreenshot -c --action copy -a && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"), {locked = true})
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprscreenshot -c --action copy -a && hyprctl notify 5 3000 0 'fontsize:17 Immagine copiata negli appunti!'"), {locked = true})
 
 -- Cursor zoom
 hl.bind("SUPER + Z", function() hl.config({["cursor.zoom_factor"] = 1}) end)
-hl.bind("SUPER + mouse_up", function() hl.config({["cursor.zoom_factor"] = math.max(hl.get_config("cursor.zoom_factor") * 0.8, 1)}) end)
-hl.bind("SUPER + mouse_down", function() hl.config({["cursor.zoom_factor"] = math.min(hl.get_config("cursor.zoom_factor") * 1.25, 10)}) end)
+hl.bind("SUPER + mouse_down", function() hl.config({["cursor.zoom_factor"] = math.max(hl.get_config("cursor.zoom_factor") * 0.8, 1)}) end)
+hl.bind("SUPER + mouse_up", function() hl.config({["cursor.zoom_factor"] = math.min(hl.get_config("cursor.zoom_factor") * 1.25, 10)}) end)
 
 -- Move active workspace to other monitor
 hl.bind("SUPER + X", hl.dsp.workspace.move({monitor = "+1"}))
